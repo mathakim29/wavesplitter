@@ -1,5 +1,5 @@
 [.text-center]
-=== wavespector.ai
+=== wavesplitter.ai
 [.text-center]
 _peel back the layers of your audio._
 
@@ -8,7 +8,7 @@ _peel back the layers of your audio._
 == Why I made this
 
 * I like to separate music and use the instrumentals for personal use
-* My app, *wavespector.ai*, gives you full freedom to test multiple models through https://github.com/beverlis/audio-separator[`audio-separator`] and see for yourself the best results that you want
+* My app, *wavesplitter.ai* gives you full freedom to test multiple models through https://github.com/beverlis/audio-separator[`audio-separator`] and see for yourself the best results that you want
 * Drop your file or paste a URL, swap between AI architectures, preview the waves, and grab your tracks
 * Zero limits, total experimentation, and pristine results for your personal use
 
