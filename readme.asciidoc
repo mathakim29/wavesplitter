@@ -30,6 +30,3 @@ uv run wavesplitter
 ----
 
 Then open `http://localhost:8157`.
-
-== License
-MIT
