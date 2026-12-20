@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wavesplitter</title>
+  <script type="module">
+    import initUnocssRuntime from "https://esm.sh/@unocss/runtime";
+    import presetUno from "https://esm.sh/@unocss/preset-uno";
+    import { createIcons, AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2 } from "https://esm.sh/lucide";
+
+    initUnocssRuntime({ defaults: { presets: [presetUno()] } });
+    createIcons({ icons: { AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2 } });
+  </script>
+</head>
+
+<body class="m-0 min-h-screen font-sans bg-[#0f172a] text-[#f8fafc] flex items-center justify-center p-6 box-border">
+  <div id="loader"
+    style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0f172a;color:#94a3b8;font-family:system-ui,-apple-system,sans-serif;font-size:0.95rem;">
+    <div style="display:flex;align-items:center;gap:0.6rem;">
+      <i data-lucide="loader-2" class="w-5 h-5 text-[#38bdf8] animate-spin"></i>
+      <span id="loader-text">Loading Wavesplitter...</span>
+    </div>
+  </div>
+
+  <main
+    class="card w-full max-w-[520px] box-border bg-[#1e293b] border border-[#334155] p-8 shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
+    <h1 class="m-0 mb-1 text-[1.5rem] font-semibold flex items-center justify-center gap-2">
+      <img src="logo.svg" width=70%>
+    </h1>
+
+    <form id="separate-form">
+      <label for="file" class="flex items-center gap-1.5 mt-4 mb-[0.4rem] text-[0.875rem] font-medium text-[#94a3b8]">
+        <i data-lucide="upload" class="w-4 h-4"></i>
+        Audio File
+      </label>
+      <input id="file" name="file" type="file" accept="audio/*" required
+        class="w-full box-border px-[0.75rem] py-[0.65rem] bg-[#0f172a] text-[#f8fafc] border border-[#334155] rounded-[8px] text-[0.95rem] cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-[6px] file:border-0 file:bg-[#334155] file:text-[#f8fafc] file:text-[0.875rem] file:font-medium hover:file:bg-[#475569] file:cursor-pointer" />
+
+      <label for="model_filename"
+        class="flex items-center gap-1.5 mt-4 mb-[0.4rem] text-[0.875rem] font-medium text-[#94a3b8]">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        Model (optional)
+      </label>
+      <select id="model_filename" name="model_filename"
+        class="w-full box-border px-[0.75rem] py-[0.65rem] bg-[#0f172a] text-[#f8fafc] border border-[#334155] rounded-[8px] text-[0.95rem]">
+      </select>
+
+      <label for="output_format"
+        class="flex items-center gap-1.5 mt-4 mb-[0.4rem] text-[0.875rem] font-medium text-[#94a3b8]">
+        <i data-lucide="file-audio" class="w-4 h-4"></i>
+        Output Format
+      </label>
+      <select id="output_format" name="output_format"
+        class="w-full box-border px-[0.75rem] py-[0.65rem] bg-[#0f172a] text-[#f8fafc] border border-[#334155] rounded-[8px] text-[0.95rem]">
+        <option value="wav" selected>WAV</option>
+        <option value="mp3">MP3</option>
+        <option value="flac">FLAC</option>
+      </select>
+
+      <button id="submit-btn" type="submit"
+        class="mt-6 w-full box-border p-[0.8rem] bg-[#38bdf8] hover:bg-[#0ea5e9] disabled:opacity-60 disabled:cursor-not-allowed text-[#0f172a] font-semibold text-[1rem] border-0 rounded-[8px] cursor-pointer transition-[background] duration-150 ease-in-out flex items-center justify-center gap-2">
+        <i data-lucide="scissors" class="w-4 h-4"></i>
+        Separate Audio
+      </button>
+    </form>
+
+    <div class="links mt-2 text-center text-[0.85rem]">
+      <a href="/docs" target="_blank" class="text-[#38bdf8] no-underline inline-flex items-center gap-1.5">
+        <i data-lucide="book-open" class="w-4"></i>
+        API Docs (Swagger)
+      </a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+  <script type="module" src="index.js"></script>
+
+  <style>
+    body {
+      background:
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+    url(bg.jpg) center / cover no-repeat;
+      opacity: 20;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+
+    }
+  </style>
+</body>
+
+</html>

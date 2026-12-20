@@ -1,0 +1,38 @@
+[.text-center]
+=== wavespector.ai
+[.text-center]
+_peel back the layers of your audio._
+
+
+
+== Why I made this
+
+* I like to separate music and use the instrumentals for personal use
+* My app, *wavespector.ai*, gives you full freedom to test multiple models through https://github.com/beverlis/audio-separator[`audio-separator`] and see for yourself the best results that you want
+* Drop your file or paste a URL, swap between AI architectures, preview the waves, and grab your tracks
+* Zero limits, total experimentation, and pristine results for your personal use
+
+
+Based on https://pypi.org/project/audio-separator[audio-separator], it makes audio source separation easily accessible through a browser or API interface.
+
+== Features
+
+* Upload an audio file
+* Choose a separation model
+* Export the stems as WAV, MP3, or FLAC
+* Download everything as a ZIP file
+
+== Usage
+
+[source,bash]
+----
+git clone https://github.com/mathakim29/wavesplitter.git
+cd wavesplitter
+uv sync
+uv run wavesplitter
+----
+
+Then open `http://localhost:8157`.
+
+== License
+MIT

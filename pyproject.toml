@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wavesplitter"
+version = "0.1.0"
+description = "FastAPI service for audio source separation using audio-separator"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "audio-separator[gpu]",
+    "fastapi>=0.115.0",
+    "python-multipart>=0.0.9",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+wavesplitter = "wavesplitter.index:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["wavesplitter"]
