@@ -1,7 +1,4 @@
-[.text-center]
-=== wavesplitter.ai
-[.text-center]
-_peel back the layers of your audio._
+image::banner.svg[wavesplitter.ai,align="center"]
 
 
 
