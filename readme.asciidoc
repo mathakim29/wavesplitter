@@ -29,4 +29,11 @@ uv sync
 uv run wavesplitter
 ----
 
+or through uvx
+
+[source,bash]
+----
+uvx --from https://github.com/mathakim29/wavesplitter.git wavesplitter
+----
+
 Then open `http://localhost:8157`.
