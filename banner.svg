@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="120" viewBox="0 0 600 120">
-  <rect width="100%" height="120" fill="#1e1e2e" stroke="#45475a" stroke-width="2" />
-  <text x="50%" y="52" text-anchor="middle" fill="#cdd6f4" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="30" font-weight="700" letter-spacing="1">wavesplitter.ai</text>
-  <text x="50%" y="84" text-anchor="middle" fill="#a6adc8" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="14" font-style="italic">peel back the layers of your audio.</text>
+  <rect width="100%" height="120" fill="#0d1117" stroke="#30363d" stroke-width="2" />
+  <text x="50%" y="52" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="700" letter-spacing="1">wavesplitter.ai</text>
+  <text x="50%" y="84" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="14" font-style="italic">peel back the layers of your audio.</text>
 </svg>
