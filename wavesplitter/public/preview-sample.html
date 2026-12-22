@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Previewer</title>
+    <style>
+      body {
+        font-family: monospace;
+        background: #1e1e2e;
+        color: #cdd6f4;
+        padding: 2rem;
+      }
+
+      fieldset {
+        border: 1px solid #45475a;
+        padding: 0.75rem 1rem 1rem;
+        max-width: 600px;
+      }
+
+      fieldset:focus-within {
+        border-color: #cba6f7;
+      }
+
+      legend {
+        padding: 0 0.5rem;
+        font-size: 0.9rem;
+        color: #cdd6f4;
+      }
+
+      #waveform {
+        margin: 0.5rem 0 0.75rem;
+        cursor: pointer;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      button {
+        font-family: monospace;
+        background: #313244;
+        color: #cdd6f4;
+        border: 1px solid #585b70;
+        padding: 0.35rem 0.9rem;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #45475a;
+      }
+
+      .time {
+        font-size: 0.85rem;
+        color: #a6adc8;
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <legend id="track-name">Track Name</legend>
+      <div id="waveform"></div>
+      <div class="controls">
+        <button id="play-btn" type="button">Play</button>
+        <span id="time" class="time">0:00 / 0:00</span>
+      </div>
+    </fieldset>
+
+    <script type="module">
+      import WaveSurfer from "https://esm.sh/wavesurfer.js@7";
+      import Hover from "https://esm.sh/wavesurfer.js@7/dist/plugins/hover.esm.js";
+
+      const AUDIO_URL = "/path/to/audio.mp3";
+      const TRACK_NAME = "demo.mp3";
+
+      const nameEl = document.getElementById("track-name");
+      const playBtn = document.getElementById("play-btn");
+      const timeEl = document.getElementById("time");
+
+      nameEl.textContent = TRACK_NAME;
+
+      const formatTime = (sec) => {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      };
+
+      const ws = WaveSurfer.create({
+        container: "#waveform",
+        url: AUDIO_URL,
+        waveColor: "#585b70",
+        progressColor: "#cba6f7",
+        cursorColor: "#f5e0dc",
+        barWidth: 2,
+        barGap: 1,
+        height: 64,
+        plugins: [
+          Hover.create({
+            lineColor: "#f5c2e7",
+            lineWidth: 1,
+            labelBackground: "#181825",
+            labelColor: "#cdd6f4",
+            labelSize: "11px",
+          }),
+        ],
+      });
+
+      const updateTime = () => {
+        timeEl.textContent = `${formatTime(ws.getCurrentTime())} / ${formatTime(ws.getDuration())}`;
+      };
+
+      ws.on("ready", updateTime);
+      ws.on("timeupdate", updateTime);
+      ws.on("play", () => (playBtn.textContent = "Pause"));
+      ws.on("pause", () => (playBtn.textContent = "Play"));
+      ws.on("finish", () => (playBtn.textContent = "Play"));
+
+      playBtn.addEventListener("click", () => ws.playPause());
+    </script>
+  </body>
+</html>

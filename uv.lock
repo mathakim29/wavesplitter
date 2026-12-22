@@ -2740,7 +2740,7 @@ wheels = [
 ]
 
 [[package]]
-name = "wavespector"
+name = "wavesplitter"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

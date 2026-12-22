@@ -8,10 +8,10 @@
   <script type="module">
     import initUnocssRuntime from "https://esm.sh/@unocss/runtime";
     import presetUno from "https://esm.sh/@unocss/preset-uno";
-    import { createIcons, AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2 } from "https://esm.sh/lucide";
+    import { createIcons, AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2, Play, Pause, Download, Archive } from "https://esm.sh/lucide";
 
     initUnocssRuntime({ defaults: { presets: [presetUno()] } });
-    createIcons({ icons: { AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2 } });
+    createIcons({ icons: { AudioLines, Upload, Cpu, FileAudio, Scissors, BookOpen, Loader2, Play, Pause, Download, Archive } });
   </script>
 </head>
 
@@ -65,6 +65,21 @@
         Separate Audio
       </button>
     </form>
+
+    <section id="results" class="hidden mt-6 pt-6 border-t border-[#334155]">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="m-0 text-[0.95rem] font-semibold text-[#f8fafc] flex items-center gap-1.5">
+          <i data-lucide="audio-lines" class="w-4 h-4 text-[#38bdf8]"></i>
+          Produced Stems
+        </h2>
+        <button id="download-zip-btn" type="button"
+          class="px-2.5 py-1 bg-[#334155] hover:bg-[#475569] text-[#f8fafc] text-[0.8rem] font-medium border-0 rounded-[6px] cursor-pointer inline-flex items-center gap-1.5 transition-[background] duration-150">
+          <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+          Download ZIP
+        </button>
+      </div>
+      <div id="stems-list" class="flex flex-col gap-3"></div>
+    </section>
 
     <div class="links mt-2 text-center text-[0.85rem]">
       <a href="/docs" target="_blank" class="text-[#38bdf8] no-underline inline-flex items-center gap-1.5">
