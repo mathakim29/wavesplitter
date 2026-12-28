@@ -3,7 +3,6 @@ import re
 import os
 import tempfile
 import zipfile
-from enum import Enum
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
@@ -20,9 +19,6 @@ app = FastAPI(
 )
 
 VIP_PATTERN = re.compile(r"vip", re.IGNORECASE)
-UVR_PATTERN = re.compile(r"uvr", re.IGNORECASE)
-
-
 def _get_suggested_models() -> list[str]:
     sep = Separator()
     models = sep.list_supported_model_files()
@@ -35,23 +31,7 @@ def _get_suggested_models() -> list[str]:
     return suggested
 
 
-def _get_uvr_models() -> list[str]:
-    sep = Separator()
-    models = sep.list_supported_model_files()
-    return [
-        info["filename"]
-        for items in models.values()
-        for name, info in items.items()
-        if info.get("filename")
-        and (UVR_PATTERN.search(name) or UVR_PATTERN.search(info["filename"]))
-    ]
-
-
 SUGGESTED_MODELS = _get_suggested_models()
-ModelChoice = Enum("ModelChoice", {m: m for m in SUGGESTED_MODELS}, type=str)
-
-UVR_MODELS = _get_uvr_models()
-UVRModelChoice = Enum("UVRModelChoice", {m: m for m in UVR_MODELS}, type=str)
 
 
 @app.get("/health")
@@ -79,18 +59,18 @@ def list_models(
     return models
 
 
-@app.get("/models/uvr")
-def list_uvr_models() -> list[UVRModelChoice]:
-    """List supported audio-separator model filenames containing 'uvr'."""
-    return list(UVRModelChoice)
+@app.get("/models/available")
+def list_available_models() -> list[str]:
+    """List supported non-VIP audio-separator model filenames."""
+    return SUGGESTED_MODELS
 
 
 @app.post("/separate")
 async def separate_audio(
     file: UploadFile = File(..., description="Audio file to separate"),
-    model_filename: ModelChoice | None = Form(
+    model_filename: str | None = Form(
         default=None,
-        description="Optional model filename from /models (uses audio-separator default if omitted)",
+        description="Optional non-VIP model filename from /models/available (uses audio-separator default if omitted)",
     ),
     output_format: Literal["wav", "mp3", "flac"] = Form(
         default="wav",
@@ -100,6 +80,8 @@ async def separate_audio(
     """Separate an uploaded audio file into stems and return them as a ZIP archive."""
     if not file.filename:
         raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
+    if model_filename and model_filename not in SUGGESTED_MODELS:
+        raise HTTPException(status_code=422, detail="Unsupported or VIP model filename.")
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_path = Path(tmp_dir)
@@ -115,7 +97,7 @@ async def separate_audio(
             output_format=output_format,
         )
         if model_filename:
-            sep.load_model(model_filename=model_filename.value)
+            sep.load_model(model_filename=model_filename)
         else:
             sep.load_model()
 

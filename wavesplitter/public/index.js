@@ -127,10 +127,10 @@ const toast = (text, bg = "#1e1e2e") =>
 
 async function loadModels() {
     try {
-        const models = await fetch("/models/uvr").then((r) => (r.ok ? r.json() : []));
+        const models = await fetch("/models/available").then((r) => (r.ok ? r.json() : []));
         models.forEach((m) => modelSelect.add(new Option(m, m)));
     } catch {
-        toast("Failed to load UVR models", "#f38ba8");
+        toast("Failed to load models", "#f38ba8");
     }
 }
 
